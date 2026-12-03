@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Learnify - Online Learning Platform | Nikhil Singh Rana</title>
+<style>
+:root{ --blue:#0752ad; --dark:#003b80; --light:#e6efff; --bg:#f4f4f4; --white:#fff; --green:#00b894; --orange:#e17055; --radius:8px; }
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth;font-size:16px}
+body{font-family:Arial,sans-serif;background:var(--bg);color:#333;line-height:1.6;text-align:center}
+a{text-decoration:none}
+/* HEADER - FLEXBOX */
+header{background:var(--blue);color:white;padding:1rem 5%;position:sticky;top:0;z-index:100;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1rem}
+.logo{font-size:1.7rem;font-weight:bold;color:white}
+.logo span{color:#ffd700}
+nav{display:flex;gap:0.5rem;flex-wrap:wrap;align-items:center}
+nav a{color:white;padding:0.6em 0.8em;transition:all 0.25s ease}
+nav a:hover{background:var(--dark);border-radius:5px;transform:translateY(-2px)}
+.btn{background:var(--blue);color:white;padding:0.7em 1.3em;border-radius:var(--radius);display:inline-block;border:none;cursor:pointer;transition:all 0.25s ease;font-weight:bold}
+.btn:hover{background:var(--dark);transform:scale(1.05)}
+.btn-white{background:white;color:var(--blue)}
+.btn-white:hover{background:var(--light)}
+.btn-outline{background:transparent;color:white;border:2px solid white}
+.skip{position:absolute;left:-9999px}
+.skip:focus{position:static;background:white;color:var(--blue);padding:0.5rem}
+/* HERO */
+.hero{background:linear-gradient(135deg,#dbe9ff,#fff);padding:3rem 5%;display:flex;justify-content:space-between;align-items:center;gap:2rem;max-width:75rem;margin:1rem auto;animation:fadeIn 0.8s ease-in;text-align:left;border-radius:12px}
+.hero-text{flex:2}
+.hero-text h1{font-size:2.6rem;color:var(--blue);line-height:1.2}
+.hero-text p{margin:1rem 0;color:#555}
+.hero-img{flex:1;text-align:center}
+.hero-img img{width:90%;max-width:350px;border-radius:12px;box-shadow:0 8px 20px rgba(0,0,0,0.15)}
+.animated-text{font-size:1.4rem;font-weight:bold;animation:colorChange 3s infinite}
+@keyframes colorChange{0%{color:var(--blue)}50%{color:var(--green)}100%{color:var(--orange)}}
+@keyframes fadeIn{from{opacity:0;transform:translateY(15px)}to{opacity:1;transform:translateY(0)}}
+.search-box{margin-top:1rem;display:flex;gap:0.5rem;flex-wrap:wrap}
+.search-box input{flex:1;padding:0.8em;border:1px solid #aaa;border-radius:var(--radius);min-width:180px}
+section{padding:2rem 5%;margin:1rem auto;background:var(--white);max-width:75rem;border-radius:12px}
+h2{color:var(--blue);font-size:1.9rem;margin-bottom:0.5rem}
+.sub{color:#666;margin-bottom:1.5rem}
+/* CATEGORIES - GRID */
+.cat-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem}
+.cat-card{background:var(--light);padding:1.2rem;border-radius:var(--radius);transition:all 0.25s ease}
+.cat-card:hover{background:var(--blue);color:white;transform:translateY(-5px)}
+.cat-card b{display:block;margin-top:0.5rem}
+.cat-card span{font-size:2rem}
+/* LAYOUT WITH SIDEBAR - FLEX */
+.layout{display:flex;gap:1.5rem;text-align:left;align-items:flex-start}
+aside{flex:1;background:var(--light);padding:1.2rem;border-radius:var(--radius);min-width:200px}
+aside h3{color:var(--blue);margin-bottom:0.8rem}
+aside label{display:block;margin:0.7rem 0 0.3rem;font-weight:bold}
+aside select,aside input{width:100%;padding:0.6em;border:1px solid #aaa;border-radius:5px}
+.course-wrap{flex:3}
+/* COURSES - GRID */
+.course-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.2rem}
+article.course{border:1px solid #ddd;border-radius:var(--radius);overflow:hidden;text-align:left;transition:all 0.25s ease;background:white}
+article.course:hover{transform:translateY(-6px);box-shadow:0 10px 25px rgba(0,0,0,0.15)}
+article.course img{width:100%;height:160px;object-fit:cover}
+.course-body{padding:1rem}
+.course-body h3{color:var(--blue);font-size:1.05rem}
+.price{color:var(--green);font-weight:bold;font-size:1.1rem}
+.old{color:#999;text-decoration:line-through;font-size:0.9rem}
+.stars{color:#f1c40f}
+/* TESTIMONIALS + PRICING */
+.test-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem}
+.test-card{background:var(--light);padding:1.2rem;border-radius:var(--radius)}
+.test-card img{width:60px;height:60px;border-radius:50%;object-fit:cover}
+.price-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem}
+.price-card{border:2px solid #ddd;padding:1.5rem;border-radius:12px;transition:all 0.25s ease}
+.price-card:hover{border-color:var(--blue);transform:scale(1.03)}
+.price-card.popular{background:var(--blue);color:white;border-color:var(--blue)}
+.price-card.popular .btn{background:white;color:var(--blue)}
+.price-card h3{font-size:1.4rem}
+.price-card .big{font-size:2rem;font-weight:bold;margin:0.5rem 0}
+.price-card ul{list-style:none;text-align:left;margin:1rem 0}
+.price-card li{padding:0.4rem 0;border-bottom:1px solid #eee}
+/* FORM */
+form.contact{max-width:32rem;margin:1rem auto;display:flex;flex-direction:column;gap:0.6rem;text-align:left}
+form.contact input,form.contact select,form.contact textarea{padding:0.7em;border:1px solid #aaa;border-radius:5px;width:100%;font-family:inherit}
+form.contact textarea{height:100px}
+footer{background:var(--blue);color:white;padding:1.5rem 5%;display:flex;justify-content:space-between;flex-wrap:wrap;gap:1rem;text-align:left}
+footer a{color:white}
+footer a:hover{color:#ffd700}
+/* RESPONSIVE */
+@media(max-width:1024px){.course-grid{grid-template-columns:repeat(2,1fr)}.cat-grid{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:768px){
+header{flex-direction:column}.hero{flex-direction:column;text-align:center}.hero-text{text-align:center}.search-box{justify-content:center}
+.layout{flex-direction:column}.course-grid,.test-grid,.price-grid{grid-template-columns:1fr}.cat-grid{grid-template-columns:repeat(2,1fr)}
+footer{flex-direction:column;text-align:center;justify-content:center}
+}
+@media(max-width:480px){
+.cat-grid{grid-template-columns:1fr}.hero-text h1{font-size:1.8rem}nav a{font-size:0.85rem;padding:0.4rem}
+section{padding:1.2rem 0.8rem}
+}
+</style>
+</head>
+<body>
+<a href="#main" class="skip">Skip to main content</a>
+
+<header>
+  <a href="#" class="logo">Learnify <span>•</span></a>
+  <nav aria-label="Main navigation">
+    <a href="#categories">Categories</a>
+    <a href="#courses">Courses</a>
+    <a href="#testimonials">Reviews</a>
+    <a href="#pricing">Pricing</a>
+    <a href="#contact">Contact</a>
+    <a href="#contact" class="btn btn-white">Sign Up</a>
+  </nav>
+</header>
+
+<main id="main">
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-text">
+      <h1>Unlock Your Potential with Online Learning</h1>
+      <p class="animated-text">Learn Anytime, Anywhere - AI, Python, Web Dev</p>
+      <p>Join thousands of learners and access top-rated courses from expert instructors. Learn anytime, anywhere.</p>
+      <form class="search-box" action="#courses">
+        <label for="search" style="position:absolute;left:-9999px">Search courses</label>
+        <input type="search" id="search" placeholder="What do you want to learn? e.g. Python" required>
+        <button class="btn" type="submit">Find Courses</button>
+      </form>
+      <p>⭐ 4.8 Rating &nbsp; • &nbsp; 12,000+ Students &nbsp; • &nbsp; 120+ Courses</p>
+    </div>
+    <div class="hero-img">
+      <img src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?w=600&q=80" alt="Students learning online together on laptop">
+    </div>
+  </section>
+
+  <!-- CATEGORIES -->
+  <section id="categories">
+    <h2>Popular Categories</h2>
+    <p class="sub">Choose a category and start learning today</p>
+    <div class="cat-grid">
+      <div class="cat-card"><span>💻</span><b>Development</b><small>32 Courses</small></div>
+      <div class="cat-card"><span>🎨</span><b>Design</b><small>24 Courses</small></div>
+      <div class="cat-card"><span>📊</span><b>Business</b><small>18 Courses</small></div>
+      <div class="cat-card"><span>🤖</span><b>AI & Data Science</b><small>28 Courses</small></div>
+      <div class="cat-card"><span>🌐</span><b>Languages</b><small>15 Courses</small></div>
+      <div class="cat-card"><span>📚</span><b>Academics</b><small>20 Courses</small></div>
+      <div class="cat-card"><span>🎵</span><b>Music</b><small>10 Courses</small></div>
+      <div class="cat-card"><span>🧪</span><b>Science</b><small>12 Courses</small></div>
+    </div>
+  </section>
+
+  <!-- COURSES + SIDEBAR -->
+  <section id="courses">
+    <h2>Featured Courses</h2>
+    <p class="sub">Handpicked courses by Nikhil Singh Rana - BCA AI & Data Science, K.R. Mangalam University</p>
+    <div class="layout">
+      <aside aria-label="Course filters">
+        <h3>Filter Courses</h3>
+        <label for="level">Level</label>
+        <select id="level"><option>All</option><option>Beginner</option><option>Intermediate</option><option>Advanced</option></select>
+        <label for="price">Price</label>
+        <select id="price"><option>All</option><option>Free</option><option>Paid</option></select>
+        <label><input type="checkbox"> Certificate Included</label>
+        <label><input type="checkbox"> Beginner Friendly</label>
+        <button class="btn" style="width:100%;margin-top:1rem">Apply Filters</button>
+        <h3 style="margin-top:1.5rem">Top Instructors</h3>
+        <ul style="list-style:none"><li>👨‍🏫 Nikhil Singh Rana - Web Dev</li><li>👩‍🏫 Priya Sharma - AI & Python</li><li>👨‍🏫 Arjun Mehta - Data Science</li></ul>
+      </aside>
+
+      <div class="course-wrap">
+        <div class="course-grid">
+          <article class="course">
+            <img src="https://images.unsplash.com/photo-1461749280684-dccba630e2f6?w=600&q=80" alt="Modern Web Development course - code on screen">
+            <div class="course-body"><h3>Modern Web Development Bootcamp</h3><p>HTML, CSS, Flexbox, Grid, Responsive Design</p><p class="stars">★★★★★ 4.9 (2,340)</p><p><span class="price">₹499</span> <span class="old">₹1,999</span></p><a href="#contact" class="btn">Enroll Now</a></div>
+          </article>
+          <article class="course">
+            <img src="https://images.unsplash.com/photo-1558655146-9f40138edfeb?w=600&q=80" alt="Graphic Design Masterclass course">
+            <div class="course-body"><h3>Graphic Design Masterclass</h3><p>Photoshop, Figma, UI Design Basics</p><p class="stars">★★★★★ 4.8 (1,850)</p><p><span class="price">₹699</span> <span class="old">₹2,499</span></p><a href="#contact" class="btn">Enroll Now</a></div>
+          </article>
+          <article class="course">
+            <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=600&q=80" alt="Business Analytics Fundamentals course">
+            <div class="course-body"><h3>Business Analytics Fundamentals</h3><p>Excel, SQL, Power BI, Data Visualization</p><p class="stars">★★★★☆ 4.7 (1,120)</p><p><span class="price">₹799</span> <span class="old">₹2,999</span></p><a href="#contact" class="btn">Enroll Now</a></div>
+          </article>
+          <article class="course">
+            <img src="https://images.unsplash.com/photo-1526379095098-d400fd0bf935?w=600&q=80" alt="Python and AI course">
+            <div class="course-body"><h3>Python & AI for Beginners</h3><p>Python, Machine Learning, AI Projects</p><p class="stars">★★★★★ 5.0 (3,100)</p><p><span class="price">₹999</span> <span class="old">₹3,999</span></p><a href="#contact" class="btn">Enroll Now</a></div>
+          </article>
+          <article class="course">
+            <img src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?w=600&q=80" alt="Data Science course">
+            <div class="course-body"><h3>Data Science Complete Course</h3><p>Pandas, NumPy, Visualization, Projects</p><p class="stars">★★★★☆ 4.8 (2,050)</p><p><span class="price">₹899</span> <span class="old">₹3,499</span></p><a href="#contact" class="btn">Enroll Now</a></div>
+          </article>
+          <article class="course">
+            <img src="https://images.unsplash.com/photo-1512941937669-90a1b58e7e9c?w=600&q=80" alt="JavaScript course for beginners">
+            <div class="course-body"><h3>JavaScript Basics to Advanced</h3><p>DOM, Events, Projects, Interview Prep</p><p class="stars">★★★★★ 4.9 (1,980)</p><p><span class="price">₹599</span> <span class="old">₹2,199</span></p><a href="#contact" class="btn">Enroll Now</a></div>
+          </article>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TESTIMONIALS -->
+  <section id="testimonials">
+    <h2>What Our Students Say</h2>
+    <p class="sub">Real reviews from real learners</p>
+    <div class="test-grid">
+      <article class="test-card"><img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=200&q=80" alt="Student Sarah"><h3>Sarah M.</h3><p>⭐⭐⭐⭐⭐</p><p>"Learnify made learning so easy. The Web Dev course helped me build my portfolio!"</p></article>
+      <article class="test-card"><img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=200&q=80" alt="Student James"><h3>James L.</h3><p>⭐⭐⭐⭐⭐</p><p>"Great instructors and practical projects. Highly recommend for beginners."</p></article>
+      <article class="test-card"><img src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=200&q=80" alt="Student Priya"><h3>Priya S.</h3><p>⭐⭐⭐⭐⭐</p><p>"The Python & AI course is super clear. I got my certificate in 2 months!"</p></article>
+    </div>
+  </section>
+
+  <!-- PRICING -->
+  <section id="pricing">
+    <h2>Pricing Plans</h2>
+    <p class="sub">Choose a plan that fits you</p>
+    <div class="price-grid">
+      <article class="price-card"><h3>Free</h3><p class="big">₹0</p><p>For exploring</p><ul><li>✓ 5 Free Courses</li><li>✓ Community Access</li><li>✗ No Certificate</li></ul><a href="#contact" class="btn">Start Free</a></article>
+      <article class="price-card popular"><h3>Pro - Most Popular</h3><p class="big">₹499/mo</p><p>For serious learners</p><ul><li>✓ All 120+ Courses</li><li>✓ Certificate Included</li><li>✓ Doubt Support</li><li>✓ Downloadable Notes</li></ul><a href="#contact" class="btn">Go Pro</a></article>
+      <article class="price-card"><h3>Team</h3><p class="big">₹1,499/mo</p><p>For colleges & teams</p><ul><li>✓ 5 Accounts</li><li>✓ All Pro Features</li><li>✓ Progress Tracking</li></ul><a href="#contact" class="btn">Contact Sales</a></article>
+    </div>
+  </section>
+
+  <!-- CONTACT FORM -->
+  <section id="contact">
+    <h2>Contact / Join Learnify</h2>
+    <p class="sub">Fill this form - we will contact you</p>
+    <form class="contact">
+      <label for="name">Full Name:</label><input type="text" id="name" placeholder="Enter your name" required>
+      <label for="email">Email:</label><input type="email" id="email" placeholder="Enter your email" required>
+      <label for="course">Interested Course:</label>
+      <select id="course" required><option value="">Select Course</option><option>Web Development</option><option>Python & AI</option><option>Data Science</option><option>Design</option></select>
+      <label for="msg">Message:</label><textarea id="msg" placeholder="Write your message" required></textarea>
+      <button type="submit" class="btn">Send Inquiry</button>
+    </form>
+  </section>
+</main>
+
+<footer>
+  <div><b>Learnify</b><br>By Nikhil Singh Rana<br>BCA - AI & Data Science, K.R. Mangalam University</div>
+  <div><a href="#categories">Categories</a> | <a href="#courses">Courses</a> | <a href="#pricing">Pricing</a> | <a href="#contact">Contact</a></div>
+  <div>© 2026 Learnify | GitHub: <a href="https://github.com/nikhilrana2029" target="_blank">nikhilrana2029</a></div>
+</footer>
+</body>
+</html>
